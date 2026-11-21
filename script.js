@@ -33,7 +33,103 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
-searchForm.addEventListener("submit", (event) => {
+function normalizeSearchText(value) {
+  return value
+    .normalize("NFD")
+    .replace(/\p{Diacritic}/gu, "")
+    .toLocaleLowerCase("sk");
+}
+
+function findSearchMatch(query) {
+  const terms = normalizeSearchText(query).split(/\s+/).filter(Boolean);
+  if (!terms.length) return null;
+
+  const candidates = [
+    ...document.querySelectorAll(
+      ".brand-product-card, .offer-brand-profile, .about-contact-card, " +
+      ".team-card, .brand-card, .service-details, .advice-article, " +
+      ".faq-item, .feature-copy, .page-callout, main section"
+    ),
+  ];
+
+  return candidates.find((candidate) => {
+    const candidateText = normalizeSearchText(candidate.textContent);
+    return terms.every((term) => candidateText.includes(term));
+  });
+}
+
+function findProductMatch(query) {
+  const terms = normalizeSearchText(query).split(/\s+/).filter(Boolean);
+  if (!terms.length) return null;
+
+  return [...document.querySelectorAll(".brand-product-card")].find((card) => {
+    const title = normalizeSearchText(card.querySelector("h4")?.textContent || "");
+    return terms.every((term) => title.includes(term));
+  });
+}
+
+function searchPage(query) {
+  const normalizedQuery = normalizeSearchText(query);
+  const matchingSection = findSearchMatch(normalizedQuery);
+
+  if (!matchingSection) {
+    searchStatus.textContent = `Pre výraz „${query}“ sme nič nenašli.`;
+    return false;
+  }
+
+  const titleElement = matchingSection.querySelector("h1, h2, h3, h4, summary, .section-label");
+  const sectionName = titleElement?.textContent.trim();
+  searchStatus.textContent = sectionName
+    ? `Zobrazená sekcia: ${sectionName}.`
+    : `Zobrazený výsledok pre výraz „${query}“.`;
+  matchingSection.scrollIntoView({ behavior: "smooth", block: "center" });
+  matchingSection.classList.add("search-highlight");
+  window.setTimeout(() => matchingSection.classList.remove("search-highlight"), 1800);
+  return true;
+}
+
+function getPageForSearch(query) {
+  const text = normalizeSearchText(query);
+  const pageKeywords = [
+    ["ponuka.html", ["ponuka", "motocykl", "voge", "triumph", "oblecenie", "buse", "rebelhorn", "prilba", "schuberth", "vybava"]],
+    ["servis.html", ["servis", "oprava", "rezervacia", "objednavka"]],
+    ["poradna.html", ["poradna", "poradenie", "vyber", "otazka", "cesta"]],
+    ["about.html", ["o nas", "firma", "kontakt", "adresa", "telefon", "otvaracie"]],
+  ];
+
+  const currentPage = window.location.pathname.split("/").pop() || "index.html";
+  for (const [page, keywords] of pageKeywords) {
+    if (page !== currentPage && keywords.some((keyword) => text.includes(keyword))) {
+      return page;
+    }
+  }
+  return null;
+}
+
+const offerProductSearchTerms = [
+  "125rs", "800 rally", "rr660s", "525 dsx touring",
+  "trident 660", "tiger sport 800", "tiger 900 gt pro", "street triple 765 rs",
+  "open road ii", "valtero", "santerno", "hiker iv", "vandal 2", "defender",
+  "c5", "s3", "e2", "j2",
+];
+
+searchInput?.addEventListener("input", () => {
+  const query = searchInput.value.trim();
+  if (query.length < 2) return;
+
+  const currentPage = window.location.pathname.split("/").pop() || "index.html";
+  if (currentPage === "ponuka.html") {
+    if (findProductMatch(query)) searchPage(query);
+    return;
+  }
+
+  const normalizedQuery = normalizeSearchText(query);
+  if (offerProductSearchTerms.some((term) => normalizedQuery.includes(term))) {
+    window.location.href = `ponuka.html?q=${encodeURIComponent(query)}`;
+  }
+});
+
+searchForm?.addEventListener("submit", (event) => {
   event.preventDefault();
   const query = searchInput.value.trim();
 
@@ -43,27 +139,20 @@ searchForm.addEventListener("submit", (event) => {
     return;
   }
 
-  const normalizedQuery = query
-    .normalize("NFD")
-    .replace(/\p{Diacritic}/gu, "")
-    .toLocaleLowerCase("sk");
-  const matchingSection = [...document.querySelectorAll(".feature-copy, .about-contact-card, .team-card, .brand-card, .offer-brand-profile, .service-details, .advice-article, .faq-item")].find((section) => {
-    const sectionText = section.textContent
-      .normalize("NFD")
-      .replace(/\p{Diacritic}/gu, "")
-      .toLocaleLowerCase("sk");
-    return sectionText.includes(normalizedQuery);
-  });
-
-  if (!matchingSection) {
-    searchStatus.textContent = `Pre výraz „${query}“ sme nič nenašli.`;
-    return;
+  if (!searchPage(query)) {
+    const targetPage = getPageForSearch(query);
+    if (targetPage) {
+      searchStatus.textContent = "Hľadám na príslušnej podstránke…";
+      window.location.href = `${targetPage}?q=${encodeURIComponent(query)}`;
+    }
   }
-
-  const sectionName = matchingSection.querySelector(".section-label, h1, h2, h3, summary").textContent;
-  searchStatus.textContent = `Zobrazená sekcia: ${sectionName}.`;
-  matchingSection.scrollIntoView({ behavior: "smooth", block: "center" });
 });
+
+const initialQuery = new URLSearchParams(window.location.search).get("q")?.trim();
+if (initialQuery) {
+  searchInput.value = initialQuery;
+  window.requestAnimationFrame(() => searchPage(initialQuery));
+}
 
 serviceForm?.addEventListener("submit", (event) => {
   event.preventDefault();

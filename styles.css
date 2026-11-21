@@ -1423,6 +1423,12 @@ h2 {
   display: none;
 }
 
+.search-highlight {
+  outline: 3px solid var(--bronze);
+  outline-offset: 8px;
+  transition: outline-color 180ms ease;
+}
+
 @media (max-width: 850px) {
   .site-header {
     gap: 1rem;
