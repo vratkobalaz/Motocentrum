@@ -165,8 +165,11 @@ serviceForm?.addEventListener("submit", (event) => {
       error = "Toto pole je povinné.";
     } else if (field.type === "email" && field.value && field.validity.typeMismatch) {
       error = "Zadajte platnú e-mailovú adresu, napr. meno@email.sk.";
-    } else if (field.id === "customer-phone" && field.value && !/^\d{9,15}$/.test(field.value)) {
-      error = "Telefón zadajte ako 9 až 15 číslic bez medzier.";
+    } else if (field.id === "customer-phone" && field.value && (
+      !/^\d{9,15}$/.test(field.value)
+      || (field.value.startsWith("0") && serviceForm.querySelector("#customer-phone-prefix").value !== "+39")
+    )) {
+      error = "Telefón zadajte ako 9 až 15 číslic; pri tejto predvoľbe bez úvodnej nuly.";
     }
 
     let errorElement = field.parentElement.querySelector(".field-error");
@@ -193,8 +196,13 @@ serviceForm?.addEventListener("submit", (event) => {
   }
 
   const fields = [...new FormData(serviceForm).entries()]
-    .filter(([, value]) => String(value).trim())
-    .map(([label, value]) => `${label}: ${value}`);
+    .filter(([label, value]) => label !== "Telefónna predvoľba" && String(value).trim())
+    .map(([label, value]) => {
+      const phone = label === "Telefón"
+        ? `${serviceForm.querySelector("#customer-phone-prefix").value} ${value}`
+        : value;
+      return `${label}: ${phone}`;
+    });
   const body = fields.join("\n");
   pendingServiceMailto = `mailto:motocentrumkm@gmail.com?subject=${encodeURIComponent("Žiadosť o servis motocykla")}&body=${encodeURIComponent(body)}`;
 

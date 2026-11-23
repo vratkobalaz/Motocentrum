@@ -1,10 +1,11 @@
 :root {
   color-scheme: light;
+  font-size: 17px;
   --paper: #f5f3ef;
   --white: #fff;
-  --ink: #252525;
-  --muted: #77736c;
-  --bronze: #a7793f;
+  --ink: #1e1b17;
+  --muted: #51483d;
+  --bronze: #94652e;
   --sand: #d8c8a6;
   --line: #dedad2;
   --display-font: "Arial Narrow", "Roboto Condensed", Impact, sans-serif;
@@ -26,6 +27,7 @@ body {
   background: var(--white);
   color: var(--ink);
   font-family: Inter, "Segoe UI", Arial, sans-serif;
+  font-weight: 500;
   line-height: 1.65;
 }
 
@@ -33,9 +35,10 @@ body::before {
   position: fixed;
   z-index: -1;
   inset: 6rem 0 0;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 640'%3E%3Cdefs%3E%3Cpattern id='tread' width='36' height='36' patternUnits='userSpaceOnUse'%3E%3Cpath d='M-2 2h12l13 16-13 16H-2l13-16zM17 2h12l13 16-13 16H17l13-16z' fill='%235b5750'/%3E%3C/pattern%3E%3C/defs%3E%3Cpath d='M950 90C760 70 760 220 560 200S280 90-50 120' fill='none' stroke='url(%23tread)' stroke-width='34' stroke-linecap='round' stroke-linejoin='round' opacity='.1'/%3E%3Cpath d='M950 320C760 330 720 470 540 440S250 320-50 370' fill='none' stroke='url(%23tread)' stroke-width='34' stroke-linecap='round' stroke-linejoin='round' opacity='.1'/%3E%3Cpath d='M950 560C740 580 710 720 500 680S200 560-50 620' fill='none' stroke='url(%23tread)' stroke-width='34' stroke-linecap='round' stroke-linejoin='round' opacity='.1'/%3E%3C/svg%3E");
+  background-image: url("img/Pozadie.webp");
   background-position: center;
-  background-size: 100% 100%;
+  background-size: cover;
+  background-repeat: no-repeat;
   content: "";
   pointer-events: none;
 }
@@ -110,16 +113,21 @@ a {
     transition: opacity 160ms ease, background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
   }
 
-  .primary-navigation:has(a:hover) a:not(:hover),
-  .primary-navigation:has(a:focus-visible) a:not(:focus-visible) {
+  .primary-navigation:has(a:hover) a:not(:hover, [aria-current="page"]),
+  .primary-navigation:has(a:focus-visible) a:not(:focus-visible, [aria-current="page"]) {
     opacity: 0.45;
   }
 
   .primary-navigation a:hover,
-  .primary-navigation a:focus-visible {
+  .primary-navigation a:focus-visible,
+  .primary-navigation a[aria-current="page"] {
     border-color: var(--bronze);
     background: #e5e1d9;
     box-shadow: 0 4px 12px rgb(37 37 37 / 12%);
+  }
+
+  .primary-navigation a:hover,
+  .primary-navigation a:focus-visible {
     transform: translateY(-2px);
   }
 }
@@ -138,7 +146,8 @@ a {
 }
 
 .primary-navigation a:hover::after,
-.primary-navigation a:focus-visible::after {
+.primary-navigation a:focus-visible::after,
+.primary-navigation a[aria-current="page"]::after {
   transform: scaleX(1);
 }
 
@@ -225,7 +234,9 @@ main {
   align-items: flex-start;
   justify-content: center;
   padding: clamp(1.5rem, 4vw, 3.25rem);
+  border: 1px solid var(--bronze);
   background: #eeece8;
+  box-shadow: 0 5px 16px rgb(37 37 37 / 12%);
   scroll-margin-top: 7rem;
 }
 
@@ -282,7 +293,7 @@ h2 {
 .feature-copy > p:not(.eyebrow, .section-label) {
   max-width: 39rem;
   margin: 0.35rem 0 1rem;
-  color: #595650;
+  color: #38332c;
   font-size: 1.17rem;
 }
 
@@ -408,7 +419,7 @@ h2 {
 
 .about-address {
   margin: 0 0 0.8rem;
-  color: #595650;
+  color: #38332c;
   font-size: 0.95rem;
   font-weight: 700;
 }
@@ -425,7 +436,9 @@ h2 {
   align-items: flex-start;
   justify-content: center;
   padding: clamp(1.5rem, 3vw, 2.5rem);
+  border: 1px solid var(--bronze);
   background: #eeece8;
+  box-shadow: 0 5px 16px rgb(37 37 37 / 12%);
 }
 
 .about-contact-card:first-child {
@@ -439,7 +452,7 @@ h2 {
 }
 
 .about-contact-card a:not(.text-link) {
-  color: #595650;
+  color: #38332c;
   font-size: 0.95rem;
   text-decoration-color: var(--bronze);
   text-underline-offset: 0.2rem;
@@ -467,14 +480,14 @@ h2 {
 
 .about-contact-card > p:not(.section-label) {
   margin: 0;
-  color: #595650;
+  color: #38332c;
 }
 
 .opening-hours {
   width: 100%;
   margin: 0.2rem 0 0.8rem;
   border-collapse: collapse;
-  color: #595650;
+  color: #38332c;
   font-size: 0.95rem;
 }
 
@@ -517,7 +530,7 @@ h2 {
 .about-history > p:not(.eyebrow, .section-label) {
   max-width: 70ch;
   margin: 0.9rem 0 0;
-  color: #595650;
+  color: #38332c;
   font-size: 1rem;
 }
 
@@ -529,7 +542,11 @@ h2 {
 .about-team-intro {
   max-width: 56rem;
   margin: 0.65rem 0 1.5rem;
-  color: #595650;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--bronze);
+  background: rgb(255 255 255 / 90%);
+  box-shadow: 0 5px 16px rgb(37 37 37 / 12%);
+  color: #38332c;
 }
 
 .about-team-grid {
@@ -540,7 +557,9 @@ h2 {
 
 .team-card {
   padding: 0.75rem;
+  border: 1px solid var(--bronze);
   background: #eeece8;
+  box-shadow: 0 5px 16px rgb(37 37 37 / 12%);
 }
 
 .team-portrait {
@@ -574,7 +593,7 @@ h2 {
 
 .team-card p {
   margin: 0.75rem 0.2rem 0.25rem;
-  color: #595650;
+  color: #38332c;
   font-size: 0.9rem;
 }
 
@@ -596,8 +615,8 @@ h2 {
 
 .page-shortcuts a {
   padding: 0.45rem 0.8rem;
-  border: 1px solid var(--line);
-  background: rgb(255 255 255 / 70%);
+  border: 1px solid var(--bronze);
+  background: rgb(255 255 255 / 90%);
   font-size: 0.8rem;
   font-weight: 650;
   text-decoration: none;
@@ -649,7 +668,7 @@ h2 {
 .service-details > p:not(.eyebrow) {
   max-width: 65ch;
   margin: 0.75rem 0 0;
-  color: #595650;
+  color: #38332c;
 }
 
 .brand-grid {
@@ -668,7 +687,9 @@ h2 {
   flex-direction: column;
   align-items: flex-start;
   padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid var(--bronze);
   background: #eeece8;
+  box-shadow: 0 5px 16px rgb(37 37 37 / 12%);
 }
 
 .brand-card:nth-child(even) {
@@ -698,7 +719,7 @@ h2 {
 
 .brand-card > p:not(.brand-wordmark) {
   margin: 0.55rem 0 1rem;
-  color: #595650;
+  color: #38332c;
 }
 
 .brand-card .text-link {
@@ -753,7 +774,9 @@ h2 {
   gap: clamp(1.25rem, 3vw, 2.5rem);
   align-items: start;
   padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid var(--bronze);
   background: #eeece8;
+  box-shadow: 0 5px 16px rgb(37 37 37 / 12%);
 }
 
 .offer-brand-logo {
@@ -778,7 +801,7 @@ h2 {
 
 .offer-brand-copy p,
 .offer-brand-copy li {
-  color: #595650;
+  color: #38332c;
 }
 
 .offer-brand-copy h4 {
@@ -799,7 +822,9 @@ h2 {
 
 .brand-product-card {
   padding: 1rem;
+  border: 1px solid var(--bronze);
   background: #eeece8;
+  box-shadow: 0 5px 16px rgb(37 37 37 / 12%);
 }
 
 .brand-product-card img {
@@ -820,7 +845,7 @@ h2 {
 
 .brand-product-card p {
   margin: 0;
-  color: #595650;
+  color: #38332c;
   font-size: 0.92rem;
 }
 
@@ -828,7 +853,7 @@ h2 {
   margin: 0.75rem 0 0;
   padding: 0.75rem 0.75rem 0.75rem 1.75rem;
   background: #fff;
-  color: #595650;
+  color: #38332c;
   font-size: 0.86rem;
 }
 
@@ -1069,7 +1094,9 @@ h2 {
 .page-callout {
   margin-top: clamp(3rem, 7vw, 5.5rem);
   padding: clamp(1.5rem, 4vw, 3rem);
+  border: 1px solid var(--bronze);
   background: #e5e1d9;
+  box-shadow: 0 5px 16px rgb(37 37 37 / 12%);
 }
 
 .page-callout h2 {
@@ -1080,7 +1107,7 @@ h2 {
 .page-callout p {
   max-width: 60ch;
   margin: 0.75rem 0 0;
-  color: #595650;
+  color: #38332c;
 }
 
 .page-callout .text-link {
@@ -1102,7 +1129,9 @@ h2 {
 
 .service-details {
   padding: clamp(1.5rem, 4vw, 3rem);
+  border: 1px solid var(--bronze);
   background: #eeece8;
+  box-shadow: 0 5px 16px rgb(37 37 37 / 12%);
 }
 
 .service-detail-grid {
@@ -1114,13 +1143,13 @@ h2 {
 
 .service-detail-grid article {
   padding: 1.15rem;
-  border: 1px solid var(--line);
+  border: 1px solid var(--bronze);
   background: rgb(255 255 255 / 70%);
 }
 
 .service-detail-grid p {
   margin: 0.45rem 0 0;
-  color: #595650;
+  color: #38332c;
   font-size: 0.92rem;
 }
 
@@ -1129,7 +1158,7 @@ h2 {
   padding: 1rem 1.15rem;
   border-left: 3px solid var(--bronze);
   background: #e5e1d9;
-  color: #595650;
+  color: #38332c;
   font-weight: 650;
 }
 
@@ -1157,7 +1186,7 @@ h2 {
   padding: 1rem;
   border-left: 3px solid var(--bronze);
   background: #e5e1d9;
-  color: #595650;
+  color: #38332c;
   line-height: 1.6;
 }
 
@@ -1181,7 +1210,9 @@ h2 {
 
 .service-request {
   padding: clamp(1.5rem, 4vw, 3rem);
+  border: 1px solid var(--bronze);
   background: #e5e1d9;
+  box-shadow: 0 5px 16px rgb(37 37 37 / 12%);
 }
 
 .service-request .page-section-heading {
@@ -1203,6 +1234,68 @@ h2 {
 .form-field label {
   font-size: 0.88rem;
   font-weight: 700;
+}
+
+.phone-input-group {
+  display: grid;
+  grid-template-columns: minmax(8rem, 0.8fr) minmax(0, 1.2fr);
+  gap: 0.5rem;
+}
+
+.form-label-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.form-help {
+  position: relative;
+}
+
+.form-help summary {
+  display: grid;
+  width: 1.35rem;
+  height: 1.35rem;
+  place-items: center;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  color: #5b554b;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  list-style: none;
+}
+
+.form-help summary::-webkit-details-marker {
+  display: none;
+}
+
+.form-help summary:focus-visible {
+  outline: 2px solid var(--bronze);
+  outline-offset: 2px;
+}
+
+.form-help:hover .form-help-content,
+.form-help:focus-within .form-help-content {
+  display: block;
+}
+
+.form-help-content {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 0;
+  z-index: 2;
+  width: min(24rem, calc(100vw - 3rem));
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--bronze);
+  background: var(--white);
+  box-shadow: 0 5px 16px rgb(37 37 37 / 16%);
+  font-size: 0.84rem;
+}
+
+.form-help-content p + p {
+  margin-top: 0.65rem;
 }
 
 .form-field input,
@@ -1272,7 +1365,7 @@ h2 {
 .form-status {
   align-self: center;
   margin: 0;
-  color: #595650;
+  color: #38332c;
   font-size: 0.85rem;
 }
 
@@ -1291,7 +1384,9 @@ h2 {
   gap: clamp(1rem, 3vw, 2.5rem);
   align-items: start;
   padding: clamp(1.5rem, 4vw, 3rem);
+  border: 1px solid var(--bronze);
   background: #eeece8;
+  box-shadow: 0 5px 16px rgb(37 37 37 / 12%);
 }
 
 .advice-article:nth-child(even) {
@@ -1330,7 +1425,7 @@ h2 {
 .advice-article > div > p:not(.eyebrow) {
   max-width: 70ch;
   margin: 0.75rem 0 0;
-  color: #595650;
+  color: #38332c;
 }
 
 .advice-more {
@@ -1365,7 +1460,7 @@ h2 {
 .advice-more-content {
   max-width: none;
   margin-top: 1.25rem;
-  color: #595650;
+  color: #38332c;
 }
 
 .advice-more-content h3 {
@@ -1381,8 +1476,9 @@ h2 {
 
 .faq-section {
   padding: clamp(1.25rem, 3vw, 2rem);
-  border: 1px solid var(--line);
+  border: 1px solid var(--bronze);
   background: rgb(255 255 255 / 88%);
+  box-shadow: 0 5px 16px rgb(37 37 37 / 12%);
 }
 
 .faq-item {
@@ -1409,7 +1505,7 @@ h2 {
 .faq-item p {
   max-width: 70ch;
   margin: 0 0 1.1rem;
-  color: #595650;
+  color: #38332c;
 }
 
 .search-status {

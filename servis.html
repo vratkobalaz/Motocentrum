@@ -129,7 +129,22 @@
         </div>
         <div class="form-field">
           <label for="customer-phone">Telefón</label>
-          <input id="customer-phone" name="Telefón" type="tel" inputmode="numeric" pattern="[0-9]{9,15}" maxlength="15" autocomplete="tel" placeholder="napr. 0903607257" required>
+          <div class="phone-input-group">
+            <label class="visually-hidden" for="customer-phone-prefix">Telefónna predvoľba</label>
+            <select id="customer-phone-prefix" name="Telefónna predvoľba" autocomplete="tel-country-code">
+              <option value="+421" selected>Slovensko (+421)</option>
+              <option value="+420">Česko (+420)</option>
+              <option value="+48">Poľsko (+48)</option>
+              <option value="+36">Maďarsko (+36)</option>
+              <option value="+43">Rakúsko (+43)</option>
+              <option value="+49">Nemecko (+49)</option>
+              <option value="+380">Ukrajina (+380)</option>
+              <option value="+40">Rumunsko (+40)</option>
+              <option value="+39">Taliansko (+39)</option>
+              <option value="+44">Spojené kráľovstvo (+44)</option>
+            </select>
+            <input id="customer-phone" name="Telefón" type="tel" inputmode="numeric" pattern="[0-9]{9,15}" minlength="9" maxlength="15" autocomplete="tel-national" placeholder="napr. 903607257" aria-label="Telefónne číslo bez predvoľby" required>
+          </div>
         </div>
         <div class="form-field">
           <label for="motorcycle-brand">Značka motocykla</label>
@@ -181,8 +196,17 @@
           </select>
         </div>
         <div class="form-field form-field-wide">
-          <label for="service-notes">Poznámky</label>
-          <textarea id="service-notes" name="Poznámky" rows="5" placeholder="Uveďte bližšie informácie o požadovanom servise."></textarea>
+          <div class="form-label-row">
+            <label for="service-notes">Poznámky</label>
+            <details class="form-help">
+              <summary aria-label="Informácie k poznámkam">?<span class="visually-hidden">Informácie k poznámkam</span></summary>
+              <div class="form-help-content">
+                <p>Ak v ponuke nenájdete značku alebo model svojho motocykla, prípadne požadovaný úkon, uveďte ich, prosím, do poznámky. Do poznámky môžete doplniť aj bližšie informácie o požadovanom servise, opísať problém alebo uviesť ďalšie otázky či požiadavky.</p>
+                <p>Po odoslaní formulára vás budeme kontaktovať a dohodneme si ďalší postup.</p>
+              </div>
+            </details>
+          </div>
+          <textarea id="service-notes" name="Poznámky" rows="5" placeholder="Popíšte nám problém, požadovaný úkon alebo doplňujúce informácie o motocykli."></textarea>
         </div>
         <button class="form-submit" type="submit">Pripraviť e-mail</button>
         <p class="form-status" id="service-form-status" aria-live="polite"></p>
