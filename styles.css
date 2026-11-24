@@ -904,6 +904,10 @@ h2 {
   object-position: center 48%;
 }
 
+.brand-product-card .product-photo-santerno {
+  object-position: center 55%;
+}
+
 .brand-product-card h4 {
   margin: 0 0 0.55rem;
   color: var(--ink);
