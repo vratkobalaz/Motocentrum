@@ -563,14 +563,69 @@ h2 {
 }
 
 .team-portrait {
+  position: relative;
   display: grid;
   min-height: 12rem;
-  place-items: center;
+  place-items: end center;
+  overflow: hidden;
   background: #d8c8a6;
   color: #383631;
-  font-family: var(--display-font);
-  font-size: 5rem;
-  font-weight: 600;
+}
+
+.team-portrait .portrait-head {
+  position: absolute;
+  z-index: 2;
+  top: 2.1rem;
+  left: 50%;
+  width: 4.1rem;
+  height: 4.7rem;
+  border: 3px solid currentColor;
+  border-radius: 48% 48% 43% 43%;
+  background: rgb(255 255 255 / 20%);
+  transform: translateX(-50%);
+}
+
+.team-portrait .portrait-shoulders {
+  position: relative;
+  z-index: 1;
+  width: 9.2rem;
+  height: 6.1rem;
+  border: 3px solid currentColor;
+  border-bottom: 0;
+  border-radius: 48% 48% 0 0;
+  background: rgb(255 255 255 / 20%);
+}
+
+.team-portrait-male .portrait-shoulders {
+  width: 10.2rem;
+  height: 5.6rem;
+  border-radius: 38% 38% 0 0;
+}
+
+.team-portrait-female .portrait-head {
+  width: 3.7rem;
+  height: 4.5rem;
+  border-radius: 50% 50% 44% 44%;
+}
+
+.team-portrait-female .portrait-hair {
+  position: absolute;
+  z-index: 3;
+  top: 1.65rem;
+  left: 50%;
+  width: 5.1rem;
+  height: 5.5rem;
+  border: 3px solid currentColor;
+  border-bottom: 0;
+  border-radius: 55% 55% 42% 42%;
+  transform: translateX(-50%);
+  clip-path: polygon(0 0, 100% 0, 100% 78%, 78% 92%, 65% 56%, 50% 78%, 35% 56%, 22% 92%, 0 78%);
+}
+
+.team-portrait-female .portrait-shoulders {
+  width: 8.2rem;
+  height: 5.8rem;
+  border-radius: 55% 55% 0 0;
 }
 
 .team-card h3 {
@@ -834,6 +889,19 @@ h2 {
   margin-bottom: 0.75rem;
   object-fit: contain;
   background: #fff;
+}
+
+.brand-product-card .product-photo-crop {
+  object-fit: cover;
+  object-position: center 58%;
+}
+
+.brand-product-card .product-photo-tiger-sport {
+  object-position: center 52%;
+}
+
+.brand-product-card .product-photo-tiger-900 {
+  object-position: center 48%;
 }
 
 .brand-product-card h4 {
