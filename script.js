@@ -1,7 +1,7 @@
 const menuToggle = document.querySelector(".menu-toggle");
 const navigation = document.querySelector(".primary-navigation");
-const searchForm = document.querySelector(".site-search");
-const searchInput = document.querySelector("#site-search-input");
+const searchForms = [...document.querySelectorAll(".site-search")];
+const searchInputs = searchForms.map((form) => form.querySelector('input[type="search"]')).filter(Boolean);
 const searchStatus = document.querySelector(".search-status");
 const serviceForm = document.querySelector("#service-request");
 const serviceFormStatus = document.querySelector("#service-form-status");
@@ -113,44 +113,51 @@ const offerProductSearchTerms = [
   "c5", "s3", "e2", "j2",
 ];
 
-searchInput?.addEventListener("input", () => {
-  const query = searchInput.value.trim();
-  if (query.length < 2) return;
+searchInputs.forEach((searchInput) => {
+  searchInput.addEventListener("input", () => {
+    const query = searchInput.value.trim();
+    if (query.length < 2) return;
 
-  const currentPage = window.location.pathname.split("/").pop() || "index.html";
-  if (currentPage === "ponuka.html") {
-    if (findProductMatch(query)) searchPage(query);
-    return;
-  }
+    const currentPage = window.location.pathname.split("/").pop() || "index.html";
+    if (currentPage === "ponuka.html") {
+      if (findProductMatch(query)) searchPage(query);
+      return;
+    }
 
-  const normalizedQuery = normalizeSearchText(query);
-  if (offerProductSearchTerms.some((term) => normalizedQuery.includes(term))) {
-    window.location.href = `ponuka.html?q=${encodeURIComponent(query)}`;
-  }
+    const normalizedQuery = normalizeSearchText(query);
+    if (offerProductSearchTerms.some((term) => normalizedQuery.includes(term))) {
+      window.location.href = `ponuka.html?q=${encodeURIComponent(query)}`;
+    }
+  });
 });
 
-searchForm?.addEventListener("submit", (event) => {
-  event.preventDefault();
-  const query = searchInput.value.trim();
+searchForms.forEach((searchForm) => {
+  const searchInput = searchForm.querySelector('input[type="search"]');
+  searchForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const query = searchInput.value.trim();
 
-  if (!query) {
-    searchStatus.textContent = "Zadajte výraz, ktorý chcete vyhľadať.";
-    searchInput.focus();
-    return;
-  }
-
-  if (!searchPage(query)) {
-    const targetPage = getPageForSearch(query);
-    if (targetPage) {
-      searchStatus.textContent = "Hľadám na príslušnej podstránke…";
-      window.location.href = `${targetPage}?q=${encodeURIComponent(query)}`;
+    if (!query) {
+      searchStatus.textContent = "Zadajte výraz, ktorý chcete vyhľadať.";
+      searchInput.focus();
+      return;
     }
-  }
+
+    if (!searchPage(query)) {
+      const targetPage = getPageForSearch(query);
+      if (targetPage) {
+        searchStatus.textContent = "Hľadám na príslušnej podstránke…";
+        window.location.href = `${targetPage}?q=${encodeURIComponent(query)}`;
+      }
+    }
+  });
 });
 
 const initialQuery = new URLSearchParams(window.location.search).get("q")?.trim();
 if (initialQuery) {
-  searchInput.value = initialQuery;
+  searchInputs.forEach((searchInput) => {
+    searchInput.value = initialQuery;
+  });
   window.requestAnimationFrame(() => searchPage(initialQuery));
 }
 

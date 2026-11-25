@@ -71,7 +71,7 @@ a {
 .brand img {
   display: block;
   width: auto;
-  height: 7rem;
+  height: 5.5rem;
   max-width: 21rem;
   object-fit: contain;
 }
@@ -159,6 +159,10 @@ a {
   align-items: center;
   border: 1px solid var(--line);
   background: var(--white);
+}
+
+.site-search-mobile {
+  display: none;
 }
 
 .site-search input {
@@ -2055,13 +2059,24 @@ h2 {
     width: clamp(6rem, 30vw, 11rem);
   }
 
+  .site-header > .site-search {
+    display: none;
+  }
+
+  .primary-navigation .site-search-mobile {
+    display: flex;
+    width: 100%;
+    flex: 0 0 auto;
+    margin-top: 0.85rem;
+  }
+
   .site-search input {
     padding-inline: 0.5rem;
     font-size: 0.65rem;
   }
 
   .brand img {
-    height: 5.6rem;
+    height: 4rem;
   }
 
   main {
@@ -2084,9 +2099,18 @@ h2 {
     padding: 1.6rem;
   }
 
+  .content-grid #ponuka {
+    min-height: 0;
+    padding: 1.1rem;
+  }
+
   .feature-visual {
     height: auto;
     aspect-ratio: 1.9;
+  }
+
+  .content-grid .visual-bikes {
+    aspect-ratio: 2.2;
   }
 
   .about-intro,
