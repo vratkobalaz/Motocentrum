@@ -1117,6 +1117,11 @@ h2 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  #triumph .brand-product-card img {
+    object-fit: contain;
+    object-position: center;
+  }
+
   .brand-product-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
