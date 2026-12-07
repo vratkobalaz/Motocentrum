@@ -326,7 +326,9 @@ h2 {
 }
 
 .feature-copy#ponuka .text-link,
-.feature-copy#servis .text-link {
+.feature-copy#servis .text-link,
+.feature-copy#poradna .text-link,
+.feature-copy#o-nas .text-link {
   min-height: 3rem;
   padding: 0.65rem 1rem;
   background: #383631;
@@ -337,18 +339,24 @@ h2 {
 }
 
 .feature-copy#ponuka .text-link span,
-.feature-copy#servis .text-link span {
+.feature-copy#servis .text-link span,
+.feature-copy#poradna .text-link span,
+.feature-copy#o-nas .text-link span {
   color: var(--sand);
 }
 
 .feature-copy#ponuka .text-link:hover,
-.feature-copy#servis .text-link:hover {
+.feature-copy#servis .text-link:hover,
+.feature-copy#poradna .text-link:hover,
+.feature-copy#o-nas .text-link:hover {
   background: #252525;
   transform: translateY(-2px);
 }
 
 .feature-copy#ponuka .text-link:focus-visible,
-.feature-copy#servis .text-link:focus-visible {
+.feature-copy#servis .text-link:focus-visible,
+.feature-copy#poradna .text-link:focus-visible,
+.feature-copy#o-nas .text-link:focus-visible {
   outline: 2px solid var(--bronze);
   outline-offset: 3px;
 }
