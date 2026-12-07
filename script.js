@@ -8,7 +8,13 @@ const serviceFormStatus = document.querySelector("#service-form-status");
 const serviceConfirmation = document.querySelector("#service-confirmation");
 const serviceConfirmationContinue = document.querySelector("#service-confirmation-continue");
 const serviceConfirmationClose = document.querySelector("#service-confirmation-close");
+const backToTop = document.querySelector(".back-to-top");
 let pendingServiceMailto = "";
+
+backToTop.addEventListener("click", (event) => {
+  event.preventDefault();
+  window.scrollTo({ top: 0, behavior: "instant" });
+});
 
 function closeNavigation() {
   menuToggle.setAttribute("aria-expanded", "false");
