@@ -9,7 +9,18 @@ const serviceConfirmation = document.querySelector("#service-confirmation");
 const serviceConfirmationContinue = document.querySelector("#service-confirmation-continue");
 const serviceConfirmationClose = document.querySelector("#service-confirmation-close");
 const backToTop = document.querySelector(".back-to-top");
+const mapLoadButton = document.querySelector(".about-map-load");
 let pendingServiceMailto = "";
+
+mapLoadButton?.addEventListener("click", () => {
+  const map = document.createElement("iframe");
+  map.className = "about-map";
+  map.src = mapLoadButton.dataset.mapSrc;
+  map.title = "Mapa predajne MotocentrumKM";
+  map.referrerPolicy = "no-referrer-when-downgrade";
+  map.allowFullscreen = true;
+  mapLoadButton.parentElement.replaceWith(map);
+});
 
 backToTop.addEventListener("click", (event) => {
   event.preventDefault();

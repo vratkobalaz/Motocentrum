@@ -459,6 +459,35 @@ h2 {
   border: 0;
 }
 
+.about-map-placeholder {
+  display: grid;
+  min-height: 23.9rem;
+  place-items: center;
+  background: #e5e1d9;
+}
+
+.about-map-load {
+  min-height: 3rem;
+  padding: 0.65rem 1rem;
+  border: 1px solid var(--bronze);
+  background: #252525;
+  color: var(--white);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.about-map-load:hover {
+  background: #383631;
+  transform: translateY(-2px);
+}
+
+.about-map-load:focus-visible {
+  outline: 2px solid var(--bronze);
+  outline-offset: 3px;
+}
+
 .about-address {
   margin: 0 0 0.8rem;
   color: #38332c;
@@ -2330,6 +2359,10 @@ h2 {
   }
 
   .about-photo iframe {
+    min-height: 20rem;
+  }
+
+  .about-map-placeholder {
     min-height: 20rem;
   }
 
