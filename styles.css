@@ -1949,6 +1949,71 @@ h2 {
   transition: outline-color 180ms ease;
 }
 
+.site-footer {
+  border-top: 2px solid var(--bronze);
+  background: #252525;
+  color: #f5f3ef;
+}
+
+.site-footer-inner {
+  display: grid;
+  width: min(100% - 3rem, 75rem);
+  grid-template-columns: 1.1fr 1.2fr 0.8fr;
+  gap: 2rem;
+  margin: 0 auto;
+  padding: 2rem 0;
+}
+
+.site-footer h2 {
+  margin: 0 0 0.65rem;
+  color: var(--sand);
+  font-family: var(--display-font);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.site-footer address,
+.site-footer-hours {
+  margin: 0;
+  color: #d3d0ca;
+  font-size: 0.78rem;
+  font-style: normal;
+  line-height: 1.8;
+}
+
+.site-footer-links {
+  display: grid;
+  justify-items: start;
+  gap: 0.25rem;
+}
+
+.site-footer a {
+  color: #d3d0ca;
+  font-size: 0.78rem;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.2rem;
+  transition: color 160ms ease, text-decoration-color 160ms ease;
+}
+
+.site-footer a:hover,
+.site-footer a:focus-visible {
+  color: var(--white);
+  text-decoration-color: var(--sand);
+}
+
+.site-footer a:focus-visible {
+  outline: 2px solid var(--sand);
+  outline-offset: 3px;
+}
+
+.site-footer-hours span {
+  display: inline-block;
+  min-width: 3.5rem;
+  color: #d3d0ca;
+}
+
 @media (max-width: 850px) {
   .site-header {
     gap: 1rem;
@@ -2035,6 +2100,10 @@ h2 {
 
   .service-detail-grid {
     grid-template-columns: 1fr;
+  }
+
+  .site-footer-inner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   #ponuka h1,
@@ -2236,6 +2305,12 @@ h2 {
 
   .about-contact {
     grid-template-columns: 1fr;
+  }
+
+  .site-footer-inner {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    padding-block: 1.75rem;
   }
 
   .about-contact-card {
